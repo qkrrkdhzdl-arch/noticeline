@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>NoticeLine — 공고문 한 장을 오늘의 할 일로</title>
 <meta name="description" content="NoticeLine reads a Korean grant notice and returns an eligibility check, a document checklist, a D-day plan you can export to a calendar, and the exact sentence each answer came from." />
-<link rel="stylesheet" href="style.css?v=9" />
+<link rel="stylesheet" href="style.css?v=10" />
 </head>
 <body>
 <header class="top">
@@ -86,16 +86,35 @@
         <li data-i18n-html="trust2_html">공고문에 없는 자격을 추론하지 않습니다. “아마 될 것”은 결론이 아니라 확인 항목으로 내보냅니다.</li>
         <li data-i18n-html="trust3_html">마감일·금액은 원문 표기를 그대로 보여주고, 자동 계산값은 <b>추정</b>으로 표시합니다.</li>
         <li data-i18n-html="trust4_html">대신 신청하지 않습니다. 서류 초안과 캘린더 파일까지만 만들고 제출은 사람이 합니다.</li>
+        <li data-i18n-html="trust5_html">AI 초안은 규칙 엔진을 덮어쓰지 않습니다. 인용문이 원문에 없으면 버리고 버린 건수를 보여줍니다.</li>
       </ul>
     </div>
-    <div class="llm">
-      <h3 data-i18n="llm_title">선택 기능 · AI 요약</h3>
-      <p data-i18n-html="llm_body_html">기본값은 <b>꺼짐</b>입니다. 직접 키를 넣으면 공고문 요약과 자격 문장 해설에만 쓰이고, 키와 문서는 저장하지 않습니다.</p>
-      <div class="llmrow">
-        <input id="llmkey" type="password" data-i18n-placeholder="llm_placeholder" placeholder="sk-... (OpenAI 호환 키, 선택)" autocomplete="off" />
-        <button id="llmtest" class="ghost" type="button" data-i18n="llm_test">연결 확인</button>
+    <div class="llm" id="aipanel">
+      <h3 data-i18n="ai_title">선택 기능 · AI 초안 (Adaption)</h3>
+      <p data-i18n-html="ai_body_html">기본값은 <b>꺼짐</b>입니다. 켜면 언어 모델이 마감·금액·서류·자격을 먼저 읽고, 앱이 <b>인용한 문장을 원문에서 찾은 것만</b> 받아들입니다. 근거를 못 찾은 제안은 버리고, 몇 건을 버렸는지 그대로 보여줍니다. 키와 공고문은 저장하지 않습니다.</p>
+      <div class="aigrid">
+        <label><span data-i18n="ai_provider">제공자</span>
+          <select id="aiprovider">
+            <option value="adaption" selected>Adaption</option>
+            <option value="compatible" data-i18n="ai_provider_compat">OpenAI 호환</option>
+          </select>
+        </label>
+        <label><span data-i18n="ai_endpoint">엔드포인트</span><input id="aiendpoint" spellcheck="false" /></label>
+        <label><span data-i18n="ai_model">모델</span><input id="aimodel" spellcheck="false" /></label>
+        <label><span data-i18n="ai_key">API 키 (이 탭 메모리에만)</span><input id="aikey" type="password" autocomplete="off" placeholder="pt_live_… / sk-…" /></label>
       </div>
-      <p class="micro" id="llmstate" data-i18n="llm_off">꺼짐 · 규칙 엔진만 사용</p>
+      <div class="llmrow aibuttons">
+        <button id="airun" class="ghost" type="button" data-i18n="ai_run">AI로 다시 읽기</button>
+        <button id="aicopy" class="ghost" type="button" data-i18n="ai_copy">프롬프트 복사</button>
+        <button id="aidemo" class="ghost" type="button" data-i18n="ai_demo">기록된 응답 보기</button>
+      </div>
+      <p class="micro" id="aistate" data-i18n="ai_off">꺼짐 · 규칙 엔진만 사용</p>
+      <details class="aipaste">
+        <summary data-i18n="ai_paste_summary">키 없이 쓰기 · 모델 응답 붙여넣기</summary>
+        <p class="micro" data-i18n="ai_paste_help">Adaption 채팅 등에 위 프롬프트를 붙여 받은 JSON을 여기에 붙여넣으세요. 같은 검증을 거칩니다.</p>
+        <textarea id="aipaste" spellcheck="false" placeholder='{"deadline":"2026-12-10","deadline_quote":"…"}'></textarea>
+        <button id="aiapply" class="ghost" type="button" data-i18n="ai_apply">이 응답 적용</button>
+      </details>
     </div>
   </div>
 </section>
@@ -113,9 +132,11 @@
   </div>
 </footer>
 
-<script src="data/notices.js?v=9"></script>
-<script src="i18n.js?v=9"></script>
-<script src="engine.js?v=9"></script>
-<script src="app.js?v=9"></script>
+<script src="data/notices.js?v=10"></script>
+<script src="data/ai-samples.js?v=10"></script>
+<script src="i18n.js?v=10"></script>
+<script src="engine.js?v=10"></script>
+<script src="ai.js?v=10"></script>
+<script src="app.js?v=10"></script>
 </body>
 </html>

@@ -159,8 +159,33 @@ button{font-family:inherit;cursor:pointer}
 .llm{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:18px;box-shadow:var(--shadow)}
 .llm h3{font-size:14px;margin-bottom:8px}
 .llm p{font-size:13px;color:var(--muted);margin:0 0 12px}
-.llmrow{display:flex;gap:8px}
+.llmrow{display:flex;gap:8px;flex-wrap:wrap}
 .llmrow input{flex:1;border:1px solid var(--line);border-radius:10px;padding:9px 12px;font-size:13px;background:#fbfcfe}
+
+.aigrid{display:grid;grid-template-columns:1fr 1fr;gap:8px 10px;margin-bottom:10px}
+.aigrid label{display:flex;flex-direction:column;gap:4px;font-size:11.5px;color:var(--muted)}
+.aigrid input,.aigrid select{border:1px solid var(--line);border-radius:9px;padding:7px 9px;font-size:12.5px;background:#fbfcfe;color:var(--ink);width:100%}
+.aibuttons .ghost{font-size:12.5px}
+.aipaste{margin-top:12px;border-top:1px solid var(--line);padding-top:10px}
+.aipaste summary{font-size:12px;color:var(--muted);cursor:pointer}
+.aipaste textarea{width:100%;min-height:90px;margin:8px 0;border:1px solid var(--line);border-radius:10px;padding:9px;font-size:12px;font-family:ui-monospace,Menlo,monospace;background:#fbfcfe}
+#aistate.ok{color:#0a7a5c}
+#aistate.no{color:var(--red)}
+
+.card.ai{border-color:#cfe9df}
+.card.ai h3 .n{background:var(--mint)}
+.aimeta{margin:-4px 0 10px}
+.ailabel{font-size:11.5px;font-weight:700;color:var(--muted);letter-spacing:.03em;text-transform:uppercase;margin:14px 0 6px}
+.ailabel.no{color:var(--red)}
+.aicross{font-size:12.5px;line-height:1.55;padding:8px 10px;border-radius:10px;background:#f7faf9;border:1px solid #e6efe9;margin-bottom:6px}
+.aicross b{font-weight:700}
+.aicross.no{background:var(--red-soft);border-color:#f2d9d4}
+.aidropped{margin:0;padding-left:16px;font-size:12px;line-height:1.7}
+.aidropped code{font-size:11.5px;background:#f1f4f7;padding:1px 5px;border-radius:5px}
+.airaw{margin-top:12px;font-size:12px;color:var(--muted)}
+.airaw pre{white-space:pre-wrap;word-break:break-word;background:#f7f9fb;border:1px solid var(--line);border-radius:10px;padding:10px;font-size:11px;line-height:1.5;margin-top:8px;max-height:220px;overflow:auto}
+.docs .aidoc{display:flex;gap:8px;align-items:flex-start}
+.docs .aidoc .src{margin-top:0}
 
 .corpus{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:12px;margin-top:16px}
 .ncard{background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px;box-shadow:var(--shadow)}

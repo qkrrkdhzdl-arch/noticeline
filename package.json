@@ -3,7 +3,7 @@
   "private": true,
   "description": "Korean grant and competition notices, read in the browser.",
   "scripts": {
-    "test": "node test/engine.test.js"
+    "test": "node test/engine.test.js && node test/ai.test.js"
   },
   "license": "MIT"
 }

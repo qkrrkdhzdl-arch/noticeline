@@ -45,9 +45,12 @@ A **bring-your-own-key** field is provided for summarisation of the notice. It i
 | `i18n.js` | Korean and English interface copy, language detection, KR/EN switch |
 | `style.css` | design system (no framework) |
 | `engine.js` | extraction, rules, plan, ICS, similarity |
+| `ai.js` | AI draft prompt, answer parsing, quote verification, merge with the rules |
 | `app.js` | rendering and interaction |
 | `data/notices.js` | 9 real 2026 notices used as samples and as the similarity corpus |
+| `data/ai-samples.js` | recorded answers shown without a key, plus the gate fixture |
 | `test/engine.test.js` | parser and rule tests (no dependencies) |
+| `test/ai.test.js` | quote check, merge and request-shape tests (no dependencies) |
 
 ## Run
 
@@ -63,10 +66,12 @@ No build step, no dependencies.
 ## Test
 
 ```bash
-node test/engine.test.js
+npm test        # or: node test/engine.test.js && node test/ai.test.js
 ```
 
 The script runs the nine sample notices against the deadline each of them actually has, then the date cases the parser has to get right: a range whose closing date is written without a year, a range that crosses into the next year, a body date or schedule date that is not the deadline, and the same parse arriving in the verdict and the plan in both languages.
+
+`test/ai.test.js` exercises the gate without a model: that the recorded answer agrees with the rules on the deadline, that it only adds documents the rules' dictionary lacks, that the fixture with three invented claims loses exactly those three, and that the request goes to Adaption's `/api/v1/responses` in the documented shape.
 
 ## Data
 
