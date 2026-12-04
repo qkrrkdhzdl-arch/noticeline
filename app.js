@@ -267,7 +267,7 @@
 
   function renderAICard() {
     var m = aiState.merged, meta = aiState.meta || {};
-    var html = '<div class="card ai"><h3><span class="n">AI</span>' + T("ai_card_title") +
+    var html = '<div class="card ai"><h3>' + T("ai_card_title") +
       ' <span class="tag ok">' + T("ai_kept", { n: m.counts.kept }) + "</span>" +
       (m.counts.dropped ? ' <span class="tag no">' + T("ai_dropped", { n: m.counts.dropped }) + "</span>" : "") +
       "</h3>";
